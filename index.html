@@ -215,6 +215,7 @@
 
   /* ---------- dashboard ---------- */
   .wk-grid{display:grid;gap:9px;grid-template-columns:1fr}
+  @media(min-width:620px){.wk-grid{grid-template-columns:1fr 1fr}}
   .wk{
     background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:16px;padding:12px 13px;
     box-shadow:0 10px 24px -22px rgba(140,110,75,1);
@@ -395,17 +396,17 @@
       <div class="overlay">
         <div class="bots" aria-hidden="true">
           <!-- 비발디파크 전략실 -->
-          <div class="bot" style="--x:15%;--y:61%;--ax:5%;--ay:4%;--bx:4%;--by:6%;--d:-2s;--s:27s;--bd:-.4s"><div class="bot-body p-peach"></div></div>
-          <div class="bot" style="--x:24%;--y:74%;--ax:4%;--ay:3%;--bx:5%;--by:5%;--d:-9s;--s:31s;--bd:-1.3s"><div class="bot-body p-mint"></div></div>
-          <div class="bot" style="--x:12%;--y:79%;--ax:4%;--ay:2%;--bx:3%;--by:4%;--d:-5s;--s:24s;--bd:-2.1s"><div class="bot-body p-butter"></div></div>
+          <div class="bot" style="--x:17%;--y:55%;--ax:4%;--ay:3%;--bx:3%;--by:4%;--d:-2s;--s:27s;--bd:-.4s"><div class="bot-body p-peach"></div></div>
+          <div class="bot" style="--x:24%;--y:68%;--ax:3%;--ay:2%;--bx:3%;--by:3%;--d:-9s;--s:31s;--bd:-1.3s"><div class="bot-body p-mint"></div></div>
+          <div class="bot" style="--x:12%;--y:71%;--ax:3%;--ay:2%;--bx:2%;--by:3%;--d:-5s;--s:24s;--bd:-2.1s"><div class="bot-body p-butter"></div></div>
           <!-- 공대얌 지휘실 -->
-          <div class="bot main" style="--x:47%;--y:63%;--ax:5%;--ay:4%;--bx:5%;--by:6%;--d:0s;--s:34s;--bd:-.8s"><div class="bot-body p-green has-face">ㅍ</div></div>
-          <div class="bot" style="--x:39%;--y:79%;--ax:3%;--ay:3%;--bx:4%;--by:4%;--d:-12s;--s:26s;--bd:-1.9s"><div class="bot-body p-sky"></div></div>
-          <div class="bot" style="--x:56%;--y:72%;--ax:3%;--ay:4%;--bx:4%;--by:5%;--d:-7s;--s:29s;--bd:-.2s"><div class="bot-body p-lilac"></div></div>
+          <div class="bot main" style="--x:47%;--y:58%;--ax:5%;--ay:3%;--bx:4%;--by:4%;--d:0s;--s:34s;--bd:-.8s"><div class="bot-body p-green has-face">ㅍ</div></div>
+          <div class="bot" style="--x:38%;--y:70%;--ax:2%;--ay:2%;--bx:3%;--by:3%;--d:-12s;--s:26s;--bd:-1.9s"><div class="bot-body p-sky"></div></div>
+          <div class="bot" style="--x:57%;--y:66%;--ax:2%;--ay:3%;--bx:3%;--by:3%;--d:-7s;--s:29s;--bd:-.2s"><div class="bot-body p-lilac"></div></div>
           <!-- 소닉 핫딜 라운지 -->
-          <div class="bot" style="--x:72%;--y:66%;--ax:4%;--ay:4%;--bx:4%;--by:5%;--d:-3s;--s:28s;--bd:-1.1s"><div class="bot-body p-blue"></div></div>
-          <div class="bot" style="--x:81%;--y:78%;--ax:5%;--ay:3%;--bx:4%;--by:4%;--d:-14s;--s:32s;--bd:-2.4s"><div class="bot-body p-coral"></div></div>
-          <div class="bot" style="--x:88%;--y:60%;--ax:3%;--ay:4%;--bx:3%;--by:5%;--d:-8s;--s:25s;--bd:-.6s"><div class="bot-body p-green"></div></div>
+          <div class="bot" style="--x:71%;--y:62%;--ax:3%;--ay:3%;--bx:3%;--by:3%;--d:-3s;--s:28s;--bd:-1.1s"><div class="bot-body p-blue"></div></div>
+          <div class="bot" style="--x:80%;--y:70%;--ax:4%;--ay:2%;--bx:3%;--by:3%;--d:-14s;--s:32s;--bd:-2.4s"><div class="bot-body p-coral"></div></div>
+          <div class="bot" style="--x:87%;--y:55%;--ax:2%;--ay:3%;--bx:3%;--by:3%;--d:-8s;--s:25s;--bd:-.6s"><div class="bot-body p-green"></div></div>
         </div>
 
         <div class="hotspot" role="button" tabindex="0" data-room="vivaldi" aria-label="비발디파크 전략실 자세히 보기"
@@ -557,7 +558,7 @@
     if (it.sold) {
       priceHtml = '<b class="sold">품절</b><small>판매 종료</small>';
     } else {
-      priceHtml = "<b>" + money(it.price) + "</b>";
+      priceHtml = "<b>" + money(it.price) + (it.priceNote ? "~" : "") + "</b>";
       if (it.drop) priceHtml += '<small class="down">▼' + Number(it.drop).toLocaleString("ko-KR") + "</small>";
       else if (it.was && it.off) priceHtml += "<small>정가 " + money(it.was) + " · " + esc(it.off) + "</small>";
       else if (it.ship) priceHtml += "<small>+배송 " + money(it.ship) + "</small>";
