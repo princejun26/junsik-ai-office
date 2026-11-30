@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>준식 님 AI 비서실</title>
 <meta name="description" content="준식 님 전용 AI 비서실 — 비발디파크 요금과 소닉 굿즈 가격을 매일 추적합니다.">
-<meta name="theme-color" content="#FBF2E4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236BBF59'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='bold' fill='white' text-anchor='middle'%3E%E3%85%8D%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F7F1E5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AI 비서실">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
   :root{
     --cream:#FBF2E4;
@@ -773,6 +779,16 @@
 
   load();
 })();
+</script>
+<script>
+  /* PWA: 설치형 앱으로 동작하기 위한 서비스 워커 등록 */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function (err) {
+        console.warn('service worker registration failed:', err);
+      });
+    });
+  }
 </script>
 </body>
 </html>
