@@ -2047,6 +2047,30 @@ function drawGround(race, t) {
   ctx.closePath();
   ctx.clip();
 
+  /* underground strata: gives the ground body some depth */
+  {
+    const mid = pts[Math.floor(pts.length / 2)];
+    const startY = mid ? mid[1] : VIEW.h * 0.62;
+    const scroll = (-camX * VIEW.scale) * 0.5;
+    for (let k = 1; k <= 4; k++) {
+      const yOff = startY + k * k * 22;
+      if (yOff > VIEW.h + 10) break;
+      ctx.globalAlpha = k % 2 ? 0.07 : 0.05;
+      ctx.fillStyle = k % 2 ? '#000000' : th.accent;
+      ctx.beginPath();
+      for (let x = -step; x <= VIEW.w + step; x += step * 2) {
+        const yy = yOff + Math.sin((x + scroll) / 110 + k * 1.7) * 7;
+        if (x === -step) ctx.moveTo(x, yy);
+        else ctx.lineTo(x, yy);
+      }
+      ctx.lineTo(VIEW.w + step, VIEW.h + 6);
+      ctx.lineTo(-step, VIEW.h + 6);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
   if (style === 'water') {
     for (let k = 0; k < 3; k++) {
       ctx.globalAlpha = 0.12 - k * 0.03;
