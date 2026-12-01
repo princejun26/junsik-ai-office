@@ -1739,7 +1739,7 @@ function updateRace(race, dt, playerInput) {
   const targetX = race.player.x - viewW * 0.34;
   const k = 1 - Math.pow(0.0015, dt);
   race.camera.x = lerp(race.camera.x, targetX, k);
-  const targetY = race.player.y - (typeof VIEW !== 'undefined' && VIEW.worldH ? VIEW.worldH * 0.6 : 320);
+  const targetY = race.player.y - (typeof VIEW !== 'undefined' && VIEW.worldH ? VIEW.worldH * (VIEW.camAnchor || 0.6) : 320);
   race.camera.y = lerp(race.camera.y, targetY, 1 - Math.pow(0.004, dt));
   race.camera.shake = Math.max(0, race.camera.shake - dt * 2.6);
 }
@@ -1766,6 +1766,7 @@ function resizeCanvas() {
   VIEW.worldW = portrait ? 620 : w > 1100 ? 1120 : 900;
   VIEW.scale = w / VIEW.worldW;
   VIEW.worldH = h / VIEW.scale;
+  VIEW.camAnchor = portrait ? 0.72 : 0.62;
 }
 
 const SX = (x) => (x - camX) * VIEW.scale;
@@ -3075,7 +3076,7 @@ function startRace() {
   race = createRace(select.stage, select.char, select.laps, (Date.now() % 100000) + 7);
   race.rng = mulberry32((Date.now() % 99991) + 3);
   race.camera.x = race.player.x - VIEW.worldW * 0.34;
-  race.camera.y = race.player.y - VIEW.worldH * 0.6;
+  race.camera.y = race.player.y - VIEW.worldH * (VIEW.camAnchor || 0.6);
   race.camera.viewW = VIEW.worldW;
   race.flash = null;
   $('menu').classList.add('hidden');
@@ -3384,7 +3385,7 @@ function frame(now) {
       preview.clock = 0;
       preview.goTimer = 0;
       preview.camera.x = preview.player.x - VIEW.worldW * 0.34;
-      preview.camera.y = preview.player.y - VIEW.worldH * 0.6;
+      preview.camera.y = preview.player.y - VIEW.worldH * (VIEW.camAnchor || 0.6);
       preview.camera.viewW = VIEW.worldW;
       preview.player.x = 120;
       preview.rival.x = 30;
