@@ -637,8 +637,8 @@ function makeWorld(stage, seed) {
         world.rings.push({
           x: ex,
           y: gy - 52 - Math.sin(t * Math.PI) * rad,
-          taken: false,
-          respawn: 0,
+          tP: -99,
+          tR: -99,
           phase: rng() * TAU
         });
       }
@@ -651,8 +651,8 @@ function makeWorld(stage, seed) {
         world.rings.push({
           x: cx + i * gapx,
           y: gy - (60 + rng() * 30),
-          taken: false,
-          respawn: 0,
+          tP: -99,
+          tR: -99,
           phase: rng() * TAU
         });
       }
@@ -663,8 +663,8 @@ function makeWorld(stage, seed) {
         world.rings.push({
           x: cx + i * 46,
           y: ground(cx + i * 46) - 58 - (i % 2 ? 54 : 6),
-          taken: false,
-          respawn: 0,
+          tP: -99,
+          tR: -99,
           phase: rng() * TAU
         });
       }
@@ -736,8 +736,8 @@ function createRace(stageIdx, charIdx, laps, seed) {
   const player = makeRacer(CHARACTERS[charIdx], 30, true);
   let rivalIdx = (charIdx + 1 + (stageIdx % 2)) % CHARACTERS.length;
   if (rivalIdx === charIdx) rivalIdx = (charIdx + 1) % CHARACTERS.length;
-  const rival = makeRacer(CHARACTERS[rivalIdx], 30, false);
-  rival.lane = -34;
+  const rival = makeRacer(CHARACTERS[rivalIdx], -80, false);
+  rival.lane = -14;
   rival.aiSkill = 0.995;
 
   player.y = world.ground(player.x);
@@ -1397,15 +1397,15 @@ function stepRacer(race, r, dt, input) {
   /* --- rings --- */
   if (!r.finished) {
     const cy = r.y - 30;
+    const rkey = r.isPlayer ? 'tP' : 'tR';
     for (let i = 0; i < w.rings.length; i++) {
       const ring = w.rings[i];
-      if (ring.taken) continue;
+      if (race.clock - ring[rkey] < 6.5) continue;
       const dx = ring.x - r.x;
-      if (dx > 62 || dx < -62) continue;
+      if (dx > 64 || dx < -64) continue;
       const dy = ring.y - cy;
-      if (dx * dx + dy * dy < 46 * 46) {
-        ring.taken = true;
-        ring.respawn = race.clock + 6.5;
+      if (dx * dx + dy * dy < 50 * 50) {
+        ring[rkey] = race.clock;
         r.rings++;
         pushEvent(race, 'ring', ring.x, ring.y);
         addParticle(race, {
@@ -1653,12 +1653,6 @@ function updateRace(race, dt, playerInput) {
       /* both done: coast */
     }
     stepRacer(race, race.rival, dt, aiThink(race, race.rival, dt));
-
-    /* rings respawn */
-    for (let i = 0; i < race.world.rings.length; i++) {
-      const ring = race.world.rings[i];
-      if (ring.taken && race.clock > ring.respawn) ring.taken = false;
-    }
 
     /* loose rings */
     for (let i = race.looseRings.length - 1; i >= 0; i--) {
@@ -2341,7 +2335,7 @@ function drawFeatures(race, t) {
   /* rings */
   for (let i = 0; i < w.rings.length; i++) {
     const ring = w.rings[i];
-    if (ring.taken) continue;
+    if (race.clock - ring.tP < 6.5) continue;
     if (ring.x < cx0 || ring.x > cx1) continue;
     drawRing(SX(ring.x), SY(ring.y), VIEW.scale, ring.phase, t);
   }
@@ -2617,30 +2611,37 @@ function drawBody(r, t, ball, ghost) {
   }
 
   /* legs */
-  const legSwing = ball ? 0 : Math.sin(r.runPhase * 5.2) * 12;
+  const legSwing = ball ? 0 : Math.sin(r.runPhase * 5.2) * 11;
   ctx.strokeStyle = c.body;
   ctx.lineWidth = 7;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(-3, -18 - bounce);
-  ctx.lineTo(-3 + legSwing * 0.6, -6 - bounce);
+  ctx.moveTo(-4, -18 - bounce);
+  ctx.lineTo(-4 + legSwing * 0.45, -7 - bounce);
   ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(3, -18 - bounce);
-  ctx.lineTo(3 - legSwing * 0.6, -6 - bounce);
+  ctx.moveTo(4, -18 - bounce);
+  ctx.lineTo(4 - legSwing * 0.45, -7 - bounce);
   ctx.stroke();
 
-  /* shoes */
+  /* shoes (two clearly separate shoes) */
   ctx.fillStyle = c.shoe;
   ctx.beginPath();
-  ctx.roundRect(-11 + legSwing * 0.6, -9 - bounce, 15, 9, 4);
+  ctx.ellipse(-6 + legSwing * 0.45, -4 - bounce, 9.5, 5.6, 0, 0, TAU);
   ctx.fill();
   ctx.beginPath();
-  ctx.roundRect(-4 - legSwing * 0.6, -9 - bounce, 15, 9, 4);
+  ctx.ellipse(6 - legSwing * 0.45, -4 - bounce, 9.5, 5.6, 0, 0, TAU);
   ctx.fill();
-  ctx.fillStyle = '#f2f2f2';
-  ctx.fillRect(-9 + legSwing * 0.6, -2 - bounce, 12, 3);
-  ctx.fillRect(-2 - legSwing * 0.6, -2 - bounce, 12, 3);
+  ctx.fillStyle = '#f4f6fb';
+  ctx.beginPath();
+  ctx.ellipse(-6 + legSwing * 0.45, -8.5 - bounce, 4.6, 2.1, 0, 0, TAU);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(6 - legSwing * 0.45, -8.5 - bounce, 4.6, 2.1, 0, 0, TAU);
+  ctx.fill();
+  ctx.fillStyle = c.accent;
+  ctx.fillRect(-12 + legSwing * 0.45, -3.6 - bounce, 12, 1.8);
+  ctx.fillRect(0 - legSwing * 0.45, -3.6 - bounce, 12, 1.8);
 
   /* body */
   ctx.fillStyle = c.body;
@@ -2667,6 +2668,14 @@ function drawBody(r, t, ball, ghost) {
   ctx.fill();
   ctx.beginPath();
   ctx.arc(11 - armSwing * 0.3, -26 - bounce, 4.5, 0, TAU);
+  ctx.fill();
+  /* white gloves */
+  ctx.fillStyle = '#f7f9ff';
+  ctx.beginPath();
+  ctx.arc(-11 + armSwing * 0.4, -29 - bounce, 4.6, 0, TAU);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(13 - armSwing * 0.3, -25 - bounce, 4.6, 0, TAU);
   ctx.fill();
 
   /* head */
@@ -3049,6 +3058,7 @@ function saveRecord(stageId, time) {
 
 function startRace() {
   audio.init();
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   state = 'race';
   race = createRace(select.stage, select.char, select.laps, (Date.now() % 100000) + 7);
   race.rng = mulberry32((Date.now() % 99991) + 3);
