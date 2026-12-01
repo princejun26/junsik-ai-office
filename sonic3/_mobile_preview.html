@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>sonic3 mobile preview</title>
+<style>
+  body{margin:0;background:#0b0f18;color:#9fe9ff;font:12px system-ui,sans-serif;display:flex;gap:18px;padding:16px;align-items:flex-start}
+  .wrap{display:flex;flex-direction:column;gap:6px}
+  .device{width:390px;height:844px;border:7px solid #26303f;border-radius:26px;overflow:hidden;background:#000}
+  .device.land{width:844px;height:390px;border-radius:18px}
+  iframe{border:0;display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span>portrait 390×844</span>
+    <div class="device"><iframe src="./index.html?m=1" title="portrait"></iframe></div>
+  </div>
+  <div class="wrap">
+    <span>landscape 844×390</span>
+    <div class="device land"><iframe src="./index.html?m=1" title="landscape"></iframe></div>
+  </div>
+</body>
+</html>

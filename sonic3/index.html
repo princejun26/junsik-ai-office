@@ -720,6 +720,7 @@ function makeRacer(char, x, isPlayer) {
     finished: false,
     finishTime: null,
     finishOrder: 0,
+    place: 1,
     lane: 0,
     animTime: 0,
     runPhase: 0,
@@ -2327,9 +2328,10 @@ function drawFeatures(race, t) {
     const m = w.monitors[i];
     if (m.x < cx0 || m.x > cx1) continue;
     const x = SX(m.x);
-    const bob = m.y < w.ground(m.x) - 60 ? Math.sin(t * 2 + m.bob) * 6 : 0;
+    const floating = m.y < w.ground(m.x) - 60;
+    const bob = floating ? Math.sin(t * 2 + m.bob) * 6 : 0;
     const y = SY(m.y + bob);
-    drawMonitor(x, y, VIEW.scale, m, t);
+    drawMonitor(x, y, VIEW.scale, m, t, floating);
   }
 
   /* rings */
@@ -2373,16 +2375,26 @@ function drawRing(x, y, s, phase, t) {
   ctx.restore();
 }
 
-function drawMonitor(x, y, s, m, t) {
+function drawMonitor(x, y, s, m, t, floating) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(s, s);
   const item = ITEMS[m.item];
-  /* shadow */
-  ctx.fillStyle = 'rgba(0,0,0,0.28)';
-  ctx.beginPath();
-  ctx.ellipse(0, 26, 24, 6, 0, 0, TAU);
-  ctx.fill();
+  if (floating) {
+    /* soft glow instead of a shadow that would follow it into the air */
+    const gl = ctx.createRadialGradient(0, 0, 6, 0, 0, 42);
+    gl.addColorStop(0, 'rgba(255,255,255,0.18)');
+    gl.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = gl;
+    ctx.beginPath();
+    ctx.arc(0, 0, 42, 0, TAU);
+    ctx.fill();
+  } else {
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath();
+    ctx.ellipse(0, 26, 24, 6, 0, 0, TAU);
+    ctx.fill();
+  }
   ctx.fillStyle = '#c9d4e6';
   ctx.beginPath();
   ctx.roundRect(-22, -24, 44, 46, 6);
