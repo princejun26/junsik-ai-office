@@ -2330,9 +2330,9 @@ function drawFeatures(race, t) {
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
-    ctx.fillStyle = 'rgba(10,10,20,0.5)';
+    ctx.fillStyle = 'rgba(10,10,20,0.28)';
     ctx.beginPath();
-    ctx.ellipse(0, 0, 34, 7, 0, 0, TAU);
+    ctx.ellipse(0, 1, 26, 4, 0, 0, TAU);
     ctx.fill();
     for (let k = -2; k <= 2; k++) {
       ctx.fillStyle = '#cfd8e6';
@@ -2553,14 +2553,18 @@ function drawRacer(race, r, t, isRival) {
     });
   }
 
-  /* slow cloud */
+  /* slow puffs */
   if (r.slowTimer > 0) {
     ctx.save();
-    ctx.globalAlpha = 0.3;
-    ctx.fillStyle = '#b98cff';
-    ctx.beginPath();
-    ctx.arc(sx, bodyY - 30 * s, 26 * s, 0, TAU);
-    ctx.fill();
+    ctx.globalAlpha = 0.42;
+    ctx.fillStyle = '#c9a6ff';
+    for (let i = 0; i < 3; i++) {
+      const px = sx + (i - 1) * 13 * s + Math.sin(t * 3 + i) * 4 * s;
+      const py = bodyY - (62 + (i === 1 ? 8 : 0)) * s + Math.cos(t * 2.4 + i) * 3 * s;
+      ctx.beginPath();
+      ctx.arc(px, py, (i === 1 ? 8 : 6) * s, 0, TAU);
+      ctx.fill();
+    }
     ctx.restore();
   }
 }
