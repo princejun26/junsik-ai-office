@@ -1381,14 +1381,19 @@ function stepRacer(race, r, dt, input) {
   /* run animation */
   const spd = Math.abs(r.vx);
   r.runPhase += dt * (2 + spd * 0.028);
-  const trailing = r.boostTimer > 0 || spd > r.char.maxSpeed * 1.15;
-  if (trailing && race.frameCount % 3 === 0) {
-    r.trail.push({ x: r.x, y: r.y, a: 1, ball: !r.grounded || rolling || r.spinCharging });
-    if (r.trail.length > 4) r.trail.shift();
-  }
-  for (let i = r.trail.length - 1; i >= 0; i--) {
-    r.trail[i].a -= dt * 3.4;
-    if (r.trail[i].a <= 0) r.trail.splice(i, 1);
+  if (r.boostTimer > 0 && race.frameCount % 4 === 0 && Math.abs(r.vx) > 200) {
+    addParticle(race, {
+      x: r.x - 10 * r.facing,
+      y: r.y - 26,
+      vx: -r.vx * 0.12,
+      vy: -20,
+      life: 0.28,
+      max: 0.28,
+      color: 'rgba(160,235,255,0.85)',
+      size: 4,
+      type: 'spark',
+      grav: 0
+    });
   }
 
   /* --- features --- */
@@ -2512,20 +2517,6 @@ function drawRacer(race, r, t, isRival) {
 
   const ball = !r.grounded || r.rollTimer > 0 || r.spinCharging;
   const bodyY = sy + laneOffset;
-
-  /* afterimage trail */
-  if (r.trail && r.trail.length) {
-    for (let i = 0; i < r.trail.length; i++) {
-      const tr = r.trail[i];
-      if (tr.a <= 0.05) continue;
-      ctx.save();
-      ctx.globalAlpha = tr.a * 0.14;
-      ctx.translate(SX(tr.x), SY(tr.y) + laneOffset);
-      ctx.scale(s * (r.facing < 0 ? -1 : 1), s);
-      drawBody(r, t, tr.ball, true);
-      ctx.restore();
-    }
-  }
 
   ctx.save();
   ctx.translate(sx, bodyY);
