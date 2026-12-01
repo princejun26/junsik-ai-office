@@ -1736,7 +1736,7 @@ function updateRace(race, dt, playerInput) {
 
   /* camera */
   const viewW = race.camera.viewW || 880;
-  const targetX = race.player.x - viewW * 0.34;
+  const targetX = race.player.x - viewW * (typeof VIEW !== 'undefined' && VIEW.camAnchorX ? VIEW.camAnchorX : 0.34);
   const k = 1 - Math.pow(0.0015, dt);
   race.camera.x = lerp(race.camera.x, targetX, k);
   const targetY = race.player.y - (typeof VIEW !== 'undefined' && VIEW.worldH ? VIEW.worldH * (VIEW.camAnchor || 0.6) : 320);
@@ -1763,10 +1763,11 @@ function resizeCanvas() {
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
   const portrait = h > w;
-  VIEW.worldW = portrait ? 620 : w > 1100 ? 1120 : 900;
+  VIEW.worldW = portrait ? 560 : w > 1100 ? 1120 : 900;
   VIEW.scale = w / VIEW.worldW;
   VIEW.worldH = h / VIEW.scale;
-  VIEW.camAnchor = portrait ? 0.72 : 0.62;
+  VIEW.camAnchor = portrait ? 0.75 : 0.62;
+  VIEW.camAnchorX = portrait ? 0.3 : 0.34;
 }
 
 const SX = (x) => (x - camX) * VIEW.scale;
@@ -3075,7 +3076,7 @@ function startRace() {
   state = 'race';
   race = createRace(select.stage, select.char, select.laps, (Date.now() % 100000) + 7);
   race.rng = mulberry32((Date.now() % 99991) + 3);
-  race.camera.x = race.player.x - VIEW.worldW * 0.34;
+  race.camera.x = race.player.x - VIEW.worldW * (VIEW.camAnchorX || 0.34);
   race.camera.y = race.player.y - VIEW.worldH * (VIEW.camAnchor || 0.6);
   race.camera.viewW = VIEW.worldW;
   race.flash = null;
@@ -3384,7 +3385,7 @@ function frame(now) {
       preview.phase = 'race';
       preview.clock = 0;
       preview.goTimer = 0;
-      preview.camera.x = preview.player.x - VIEW.worldW * 0.34;
+      preview.camera.x = preview.player.x - VIEW.worldW * (VIEW.camAnchorX || 0.34);
       preview.camera.y = preview.player.y - VIEW.worldH * (VIEW.camAnchor || 0.6);
       preview.camera.viewW = VIEW.worldW;
       preview.player.x = 120;
@@ -3392,7 +3393,7 @@ function frame(now) {
       preview.player.y = preview.world.ground(120);
       preview.rival.y = preview.world.ground(30);
     }
-    preview.camera.x = lerp(preview.camera.x, preview.player.x - VIEW.worldW * 0.34, 0.02);
+    preview.camera.x = lerp(preview.camera.x, preview.player.x - VIEW.worldW * (VIEW.camAnchorX || 0.34), 0.02);
     preview.camera.viewW = VIEW.worldW;
     preview.player.animTime += dt;
     preview.rival.animTime += dt;
