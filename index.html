@@ -460,7 +460,7 @@
   <section class="panel" id="panel-tasks">
     <div class="sec-head">
       <h2>📅 진행 중인 일</h2>
-      <p>자동으로 돌아가는 일, 준식 님이 정해 주셔야 하는 일, 받은 뒤에 할 일.</p>
+      <p>자동으로 돌아가는 일, 준식 님이 정해 주셔야 하는 일, 받은 뒤에 할 일, 마무리한 일.</p>
     </div>
     <div id="taskGroups"></div>
   </section>
@@ -629,16 +629,33 @@
     }).join("");
     html += "</div>";
 
-    html += '<div class="grp"><div class="grp-head">📦 받은 뒤에 할 일 <span class="c">' + t.waiting.length + "건</span></div>";
-    html += t.waiting.map(function (w) {
-      return '<div class="task">' +
-        '<div class="task-top"><span>' + esc(w.emoji) + "</span><b>" + esc(w.title) + "</b>" +
-        '<span class="pill gray sp">' + esc(w.state) + "</span></div>" +
-        '<p class="task-body">' + esc(w.body) + "</p>" +
-        (w.tags ? '<div class="tags">' + w.tags.map(function (x) { return '<span class="tg">' + esc(x) + "</span>"; }).join("") + "</div>" : "") +
-        "</div>";
-    }).join("");
-    html += "</div>";
+    if (t.waiting && t.waiting.length) {
+      html += '<div class="grp"><div class="grp-head">📦 받은 뒤에 할 일 <span class="c">' + t.waiting.length + "건</span></div>";
+      html += t.waiting.map(function (w) {
+        return '<div class="task">' +
+          '<div class="task-top"><span>' + esc(w.emoji) + "</span><b>" + esc(w.title) + "</b>" +
+          '<span class="pill gray sp">' + esc(w.state) + "</span></div>" +
+          '<p class="task-body">' + esc(w.body) + "</p>" +
+          (w.tags ? '<div class="tags">' + w.tags.map(function (x) { return '<span class="tg">' + esc(x) + "</span>"; }).join("") + "</div>" : "") +
+          "</div>";
+      }).join("");
+      html += "</div>";
+    }
+
+    var done = t.done || [];
+    if (done.length) {
+      html += '<div class="grp"><div class="grp-head">✅ 마무리한 일 <span class="c">' + done.length + "건</span></div>";
+      html += done.map(function (w) {
+        return '<div class="task">' +
+          '<div class="task-top"><span>' + esc(w.emoji) + "</span><b>" + esc(w.title) + "</b>" +
+          '<span class="pill green sp">' + esc(w.state || "완료") + "</span></div>" +
+          '<p class="task-body">' + esc(w.body) + "</p>" +
+          (w.tags ? '<div class="tags">' + w.tags.map(function (x) { return '<span class="tg">' + esc(x) + "</span>"; }).join("") + "</div>" : "") +
+          (w.when ? '<div class="task-times"><span>' + esc(w.when) + " 마무리</span></div>" : "") +
+          "</div>";
+      }).join("");
+      html += "</div>";
+    }
 
     document.getElementById("taskGroups").innerHTML = html;
   }
