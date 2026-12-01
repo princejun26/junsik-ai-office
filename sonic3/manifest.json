@@ -1,0 +1,15 @@
+{
+  "name": "소닉 3 컴피티션 — 모바일 레이스",
+  "short_name": "소닉3 레이스",
+  "description": "소닉 3 컴피티션 5개 스테이지를 모바일에서 즐기는 60fps HTML5 레이스",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#06101d",
+  "theme_color": "#0a1b33",
+  "icons": [
+    { "src": "../icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
