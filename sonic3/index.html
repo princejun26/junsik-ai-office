@@ -1381,14 +1381,13 @@ function stepRacer(race, r, dt, input) {
   /* run animation */
   const spd = Math.abs(r.vx);
   r.runPhase += dt * (2 + spd * 0.028);
-  if (spd > 120) {
-    if (r.trail.length === 0 || race.frameCount % 2 === 0) {
-      r.trail.push({ x: r.x, y: r.y, a: 1, ball: !r.grounded || rolling || r.spinCharging });
-      if (r.trail.length > 7) r.trail.shift();
-    }
+  const trailing = r.boostTimer > 0 || spd > r.char.maxSpeed * 1.15;
+  if (trailing && race.frameCount % 3 === 0) {
+    r.trail.push({ x: r.x, y: r.y, a: 1, ball: !r.grounded || rolling || r.spinCharging });
+    if (r.trail.length > 4) r.trail.shift();
   }
   for (let i = r.trail.length - 1; i >= 0; i--) {
-    r.trail[i].a -= dt * 2.6;
+    r.trail[i].a -= dt * 3.4;
     if (r.trail[i].a <= 0) r.trail.splice(i, 1);
   }
 
@@ -1817,8 +1816,8 @@ function drawFarHills(race, t) {
   const th = race.stage.theme;
   const style = race.stage.style;
   const layers = [
-    { p: 0.12, amp: 60, base: 0.62, color: th.far1, k: 1.1 },
-    { p: 0.24, amp: 46, base: 0.72, color: th.far2, k: 1.7 }
+    { p: 0.12, amp: 62, base: 0.46, color: th.far1, k: 1.1 },
+    { p: 0.24, amp: 48, base: 0.56, color: th.far2, k: 1.7 }
   ];
   for (let li = 0; li < layers.length; li++) {
     const L = layers[li];
@@ -2520,7 +2519,7 @@ function drawRacer(race, r, t, isRival) {
       const tr = r.trail[i];
       if (tr.a <= 0.05) continue;
       ctx.save();
-      ctx.globalAlpha = tr.a * 0.22;
+      ctx.globalAlpha = tr.a * 0.14;
       ctx.translate(SX(tr.x), SY(tr.y) + laneOffset);
       ctx.scale(s * (r.facing < 0 ? -1 : 1), s);
       drawBody(r, t, tr.ball, true);
